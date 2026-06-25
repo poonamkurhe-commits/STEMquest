@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEMQuest - Gamified STEM Learning Platform</title>
+    <meta name="description" content="Embark on an adventure to learn, play, and conquer STEM subjects (Science, Math, Tech, Engineering) through engaging quizzes, badges, and rewards.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- App Header / Navigation Bar -->
+    <header id="app-header">
+        <div class="nav-container">
+            <a href="#home" class="logo" id="app-logo">
+                <span class="logo-icon">🚀</span>
+                <span>STEMQuest</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active" id="nav-home">Home</a></li>
+                    <li><a href="#subjects" class="nav-link" id="nav-subjects" style="display: none;">Missions</a></li>
+                    <li><a href="#leaderboard" class="nav-link" id="nav-leaderboard" style="display: none;">Leaderboard</a></li>
+                    <li><a href="#achievements" class="nav-link" id="nav-achievements" style="display: none;">Achievements</a></li>
+                    <li><a href="#about" class="nav-link" id="nav-about">About</a></li>
+                    <li><a href="#contact" class="nav-link" id="nav-contact">Contact</a></li>
+                    <li><a href="#auth" class="nav-link" id="nav-auth">Login</a></li>
+                </ul>
+            </nav>
+
+            <!-- User Session Dashboard Widget (Hidden by default, shown when logged in) -->
+            <div class="user-widget" id="header-user-widget" style="display: none;" onclick="window.location.hash = '#profile'">
+                <div class="widget-avatar" id="widget-user-avatar">👦</div>
+                <div class="widget-info">
+                    <span class="widget-name" id="widget-user-name">Explorer</span>
+                    <span class="widget-xp" id="widget-user-xp">0 XP (Level 1)</span>
+                </div>
+                <div class="widget-extras" style="display: flex; gap: 0.5rem; margin-left: 0.5rem; border-left: 1px solid var(--background); padding-left: 0.5rem; font-size: 0.85rem;">
+                    <span id="widget-user-streak" title="Daily Login Streak">🔥 0</span>
+                    <span id="widget-user-stars" title="Stars Earned">⭐ 0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main View Switcher Container -->
+    <main>
+
+        <!-- 1. HOME VIEW -->
+        <section id="home-view" class="view-container active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-tagline">Learn, Play, and<br><span>Conquer STEM!</span></h1>
+                    <p class="hero-description">
+                        Overcome your fear of Science, Mathematics, Technology, and Engineering. 
+                        Become an explorer, complete game-like missions, earn cool badges, and climb the leaderboard!
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="window.location.hash = '#auth'" id="hero-start-btn">Start Learning Adventure</button>
+                        <button class="btn btn-secondary" onclick="window.location.hash = '#about'">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <svg class="hero-svg-container" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Custom illustration of students with spacecraft -->
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#4A90E2" stop-opacity="0.2"/>
+                                <stop offset="100%" stop-color="#2ECC71" stop-opacity="0.1"/>
+                            </linearGradient>
+                            <linearGradient id="rocketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#FFD700"/>
+                                <stop offset="100%" stop-color="#F1C40F"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="250" cy="250" r="220" fill="url(#skyGrad)" />
+                        <!-- Moon/Planets -->
+                        <circle cx="120" cy="120" r="30" fill="#E8F0FE" />
+                        <circle cx="115" cy="115" r="10" fill="#D0E0FC" opacity="0.6"/>
+                        <circle cx="380" cy="150" r="15" fill="#F1C40F" opacity="0.8"/>
+                        <!-- Rocket Ship representing Exploration -->
+                        <g transform="translate(180, 100) rotate(15)">
+                            <path d="M 60 0 C 80 40 80 120 80 160 L 40 160 C 40 120 40 40 60 0 Z" fill="#F0F4F8" stroke="#4A90E2" stroke-width="4"/>
+                            <path d="M 60 0 C 70 30 75 70 75 90 L 45 90 C 45 70 50 30 60 0 Z" fill="#E74C3C"/>
+                            <!-- Wings -->
+                            <path d="M 40 130 L 10 160 L 40 160 Z" fill="#4A90E2"/>
+                            <path d="M 80 130 L 110 160 L 80 160 Z" fill="#4A90E2"/>
+                            <!-- Window -->
+                            <circle cx="60" cy="60" r="15" fill="#AED6F1" stroke="#4A90E2" stroke-width="3"/>
+                            <circle cx="55" cy="55" r="5" fill="white" opacity="0.8"/>
+                            <!-- Fire Thruster -->
+                            <path d="M 45 160 Q 60 210 75 160 Z" fill="url(#rocketGrad)"/>
+                        </g>
+                        <!-- STEM Icons floating -->
+                        <text x="350" y="320" font-size="40" fill="#2ECC71" style="user-select:none;">🧪</text>
+                        <text x="100" y="320" font-size="45" fill="#4A90E2" style="user-select:none;">📐</text>
+                        <text x="230" y="380" font-size="50" fill="#F1C40F" style="user-select:none;">⚙️</text>
+                        <text x="230" y="70" font-size="35" fill="#E74C3C" style="user-select:none;">🧬</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Features Cards Section -->
+            <div class="features-section">
+                <h2 class="section-title">Why STEMQuest?</h2>
+                <p class="section-subtitle">A designed gaming environment making hard-to-learn concepts extremely intuitive!</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">🎮</span>
+                        <h3>Gamified Quizzes</h3>
+                        <p>Learn core STEM ideas by solving missions. Get quick feedback and grow your skills!</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🏅</span>
+                        <h3>Earn Badges</h3>
+                        <p>Unlock achievements like 'Math Master' or 'Science Star' and show them off on your profile.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🏆</span>
+                        <h3>Leaderboards</h3>
+                        <p>Friendly competition! Score points (XP) to climb top ranks with students across Class 6 to 12.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📈</span>
+                        <h3>Track Progress</h3>
+                        <p>Watch yourself level up! Track detailed analytical progress of correct answers over time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LOGIN / SIGNUP VIEW -->
+        <section id="auth-view" class="view-container">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <span style="font-size: 3rem;">🎒</span>
+                    <h2 id="auth-title" style="margin-top: 1rem;">Join the Quest!</h2>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Create a profile to begin saving your points & achievements.</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login" onclick="toggleAuthTab('login')">Log In</button>
+                    <button class="auth-tab" id="tab-signup" onclick="toggleAuthTab('signup')">Sign Up</button>
+                </div>
+
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                    <div class="form-group">
+                        <label for="auth-username">Adventurer Name</label>
+                        <input type="text" id="auth-username" class="form-control" placeholder="Enter Explorer username" required minlength="3">
+                    </div>
+                    
+                    <div class="form-group" id="class-select-group" style="display: none;">
+                        <label for="auth-class">Select Your School Class</label>
+                        <select id="auth-class" class="form-control">
+                            <option value="6">Class 6</option>
+                            <option value="7">Class 7</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="avatar-select-group" style="display: none;">
+                        <label>Choose Your Hero Character</label>
+                        <div class="avatar-gallery" id="signup-avatar-gallery">
+                            <div class="avatar-option selected" data-avatar="👦">👦</div>
+                            <div class="avatar-option" data-avatar="👧">👧</div>
+                            <div class="avatar-option" data-avatar="🤖">🤖</div>
+                            <div class="avatar-option" data-avatar="🦊">🦊</div>
+                            <div class="avatar-option" data-avatar="🧙‍♂️">🧙‍♂️</div>
+                            <div class="avatar-option" data-avatar="👩‍🚀">👩‍🚀</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-btn" id="auth-submit-btn">Enter Dashboard</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. STUDENT DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-container">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner" id="dashboard-welcome-banner">
+                <div class="welcome-info">
+                    <span class="welcome-class" id="db-user-class">Class 6 Explorer</span>
+                    <h2 class="welcome-title">Welcome Back, <span id="db-user-name">Explorer</span>!</h2>
+                    <p>Ready to complete your STEM missions for today?</p>
+                </div>
+                <div class="dashboard-avatar-container">
+                    <div class="dashboard-avatar" id="db-user-avatar">👦</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Columns -->
+            <div class="dashboard-grid">
+                <!-- Left: XP Level Tracker & Recent Stats -->
+                <div class="dashboard-main">
+                    <!-- Progress Card -->
+                    <div class="tracker-card">
+                        <div class="tracker-header">
+                            <h3>Adventure Progress</h3>
+                            <span class="level-badge" id="db-level-badge">Level 1</span>
+                        </div>
+                        <div class="xp-progress-bar-container">
+                            <div class="xp-progress-bar" id="db-xp-progress-bar"></div>
+                        </div>
+                        <div class="xp-details">
+                            <span id="db-current-xp">0 XP</span>
+                            <span id="db-next-level-xp">100 XP Needed for Level 2</span>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Summary -->
+                    <h3>Your Performance Statistics</h3>
+                    <div class="stats-summary" style="margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem;">
+                        <div class="stat-card">
+                            <span class="stat-icon">📝</span>
+                            <span class="stat-value" id="db-stat-attempted">0</span>
+                            <span class="stat-label">Quizzes Played</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">🎯</span>
+                            <span class="stat-value" id="db-stat-accuracy">0%</span>
+                            <span class="stat-label">Avg Accuracy</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">🎖️</span>
+                            <span class="stat-value" id="db-stat-badges">0</span>
+                            <span class="stat-label">Badges Earned</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">🔥</span>
+                            <span class="stat-value" id="db-stat-streak">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-icon">⭐</span>
+                            <span class="stat-value" id="db-stat-stars">0</span>
+                            <span class="stat-label">Stars Earned</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Daily Challenges & Action Links -->
+                <div class="dashboard-sidebar">
+                    <div class="challenge-card">
+                        <h3 class="challenge-title"><span>🌟</span> Daily Quest</h3>
+                        <div class="challenge-content">
+                            <p id="daily-challenge-text">Complete 1 quiz in any subject to earn a bonus stars badge!</p>
+                            <span id="daily-challenge-progress" style="display: block; font-weight: 800; font-size: 0.95rem; margin-top: 0.5rem; color: var(--primary);">Progress: 0/1</span>
+                        </div>
+                        <div class="challenge-reward">
+                            <span>🎁 Reward:</span>
+                            <span style="color: var(--primary);" id="daily-challenge-reward-text">+50 XP & 10 Stars</span>
+                        </div>
+                        <button class="btn btn-primary" id="claim-challenge-btn" style="width: 100%; margin-top: 1rem; padding: 0.6rem; display: none;" onclick="claimDailyReward()">Claim Reward! 🎁</button>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width:100%; padding: 1.2rem; font-size: 1.1rem; border-radius: var(--border-radius-md);" onclick="window.location.hash = '#subjects'">
+                        🚀 Start a Learning Mission
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SUBJECT SELECTION VIEW -->
+        <section id="subjects-view" class="view-container">
+            <h2 class="section-title" style="text-align: center;">Choose Your Learning Mission</h2>
+            <p class="section-subtitle" style="text-align: center;">Pick a STEM subject below to face a quest. Answer questions to level up!</p>
+            
+            <div class="subject-grid">
+                <!-- Science Card -->
+                <div class="subject-card science">
+                    <div class="subject-header">🧪</div>
+                    <div class="subject-body">
+                        <div>
+                            <h3 class="subject-name">Science</h3>
+                            <p class="subject-desc">Discover the mysteries of physics, chemistry, biology, and the cosmos.</p>
+                        </div>
+                        <div>
+                            <div class="subject-difficulty">Difficulty: Fun & Easy</div>
+                            <button class="btn subject-btn" onclick="startQuiz('science')">Explore Science</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mathematics Card -->
+                <div class="subject-card math">
+                    <div class="subject-header">📐</div>
+                    <div class="subject-body">
+                        <div>
+                            <h3 class="subject-name">Mathematics</h3>
+                            <p class="subject-desc">Master numbers, algebra, geometry, and puzzle-solving formulas.</p>
+                        </div>
+                        <div>
+                            <div class="subject-difficulty">Difficulty: Brain Teasing</div>
+                            <button class="btn subject-btn" onclick="startQuiz('math')">Solve Math</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technology Card -->
+                <div class="subject-card tech">
+                    <div class="subject-header">💻</div>
+                    <div class="subject-body">
+                        <div>
+                            <h3 class="subject-name">Technology</h3>
+                            <p class="subject-desc">Explore logic gates, computer coding, robots, and the digital universe.</p>
+                        </div>
+                        <div>
+                            <div class="subject-difficulty">Difficulty: Creative</div>
+                            <button class="btn subject-btn" onclick="startQuiz('tech')">Discover Tech</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Engineering Card -->
+                <div class="subject-card engineering">
+                    <div class="subject-header">⚙️</div>
+                    <div class="subject-body">
+                        <div>
+                            <h3 class="subject-name">Engineering</h3>
+                            <p class="subject-desc">Learn how buildings, flying spaceships, and machines are designed.</p>
+                        </div>
+                        <div>
+                            <div class="subject-difficulty">Difficulty: Challenging</div>
+                            <button class="btn subject-btn" onclick="startQuiz('engineering')">Build Structures</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. QUIZ INTERFACE VIEW -->
+        <section id="quiz-view" class="view-container">
+            <div class="quiz-container">
+                <!-- Active Quiz Layout -->
+                <div id="quiz-active-state">
+                    <div class="quiz-header">
+                        <h3 id="quiz-title">Subject Mission</h3>
+                        <div class="quiz-timer" id="quiz-timer-box">
+                            <span>⏱️</span>
+                            <span id="quiz-timer-value">20</span>s
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question-box">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span class="quiz-progress-num" id="quiz-progress-label">Question 1 of 5</span>
+                            <span class="level-badge" id="quiz-difficulty-tag" style="padding: 0.2rem 0.6rem; font-size: 0.8rem;">Level 1: Basic</span>
+                        </div>
+                        <h2 class="quiz-question" id="quiz-question-text">Question loading...</h2>
+                    </div>
+
+                    <!-- Hint Reveal Container -->
+                    <div id="quiz-hint-section" style="margin-bottom: 1.5rem;">
+                        <button class="btn btn-secondary" id="quiz-hint-btn" onclick="revealHint()" style="padding: 0.4rem 1rem; font-size: 0.85rem;">💡 Need a Hint?</button>
+                        <div id="quiz-hint-text" class="hint-box" style="display: none; margin-top: 0.5rem; padding: 0.8rem; background: rgba(241, 196, 15, 0.1); border-left: 4px solid var(--accent); border-radius: var(--border-radius-sm); font-size: 0.9rem;"></div>
+                    </div>
+
+                    <div class="quiz-options" id="quiz-options-container">
+                        <!-- Option buttons or other input fields generated dynamically -->
+                    </div>
+
+                    <!-- Post-Submission Feedback Panel -->
+                    <div id="quiz-feedback-box" style="display: none; margin: 1.5rem 0; padding: 1.5rem; border-radius: var(--border-radius-md); background: rgba(255, 255, 255, 0.95); box-shadow: var(--box-shadow); border: 1px solid rgba(74, 144, 226, 0.2); animation: fadeIn 0.3s ease;">
+                        <h4 id="feedback-title" style="font-size: 1.2rem; margin-bottom: 0.5rem;">Correct!</h4>
+                        <p id="feedback-explanation" style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; color: var(--text-main);"></p>
+                        <div id="feedback-fact-box" style="padding: 0.8rem; background: rgba(74, 144, 226, 0.08); border-radius: var(--border-radius-sm); border-left: 4px solid var(--primary); margin-bottom: 1rem;">
+                            <span style="font-weight: 800; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; display: block; margin-bottom: 0.25rem;">🧠 Fun Fact</span>
+                            <span id="feedback-fact" style="font-size: 0.9rem; font-style: italic;"></span>
+                        </div>
+                        <button class="btn btn-primary" id="quiz-next-btn" onclick="advanceQuiz()" style="width: 100%;">Continue Quest ➡️</button>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="color: var(--text-muted); font-size: 0.9rem;" id="quiz-xp-potential">+10 XP for correct answers!</span>
+                        <button class="btn btn-secondary" onclick="confirmExitQuiz()">Exit Mission</button>
+                    </div>
+                </div>
+
+                <!-- Quiz Results Overlay Layout -->
+                <div id="quiz-complete-state" class="quiz-complete-modal" style="display: none;">
+                    <span style="font-size: 4rem;">🏆</span>
+                    <h2 class="complete-title" id="quiz-result-title">Mission Completed!</h2>
+                    <p id="quiz-result-message">Fantastic work, Explorer! You have successfully completed this STEM quest.</p>
+                    
+                    <div class="complete-score-circle">
+                        <span class="complete-score-xp" id="quiz-result-score">4/5</span>
+                        <span class="complete-score-label">Questions Correct</span>
+                    </div>
+
+                    <div class="stat-card" style="max-width: 300px; margin: 0 auto 2rem auto; padding: 1rem;">
+                        <span style="font-weight: 800; font-size: 1.2rem; color: var(--secondary);" id="quiz-result-xp-earned">+40 XP Earned!</span>
+                        <span id="quiz-result-badge-unlocked" style="font-size: 0.85rem; color: var(--text-muted); font-weight:700; margin-top:0.25rem;"></span>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button class="btn btn-primary" onclick="window.location.hash = '#dashboard'">Go To Dashboard</button>
+                        <button class="btn btn-secondary" onclick="window.location.hash = '#subjects'">Try Another Mission</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. LEADERBOARD VIEW -->
+        <section id="leaderboard-view" class="view-container">
+            <h2 class="section-title" style="text-align: center;">STEMQuest Hall of Fame</h2>
+            <p class="section-subtitle" style="text-align: center;">See how you rank among other STEM Explorers. Keep solving quizzes to top the board!</p>
+
+            <!-- Leaderboard Class Filter Dropdown -->
+            <div style="display: flex; justify-content: center; margin-bottom: 2rem; gap: 1rem; align-items: center;">
+                <label for="leaderboard-class-filter" style="font-weight: 800; color: var(--text-main);">Filter by Grade:</label>
+                <select id="leaderboard-class-filter" class="form-control" style="max-width: 200px; padding: 0.5rem 1rem;" onchange="renderLeaderboard()">
+                    <option value="all">All Classes (Global)</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                </select>
+            </div>
+            
+            <!-- Top 3 Podium Displays -->
+            <div class="leaderboard-top-section" id="leaderboard-podium">
+                <!-- Podiums generated dynamically in app.js -->
+            </div>
+
+            <!-- Rankings Table -->
+            <div class="leaderboard-table-card">
+                <div class="leaderboard-row leaderboard-header-row">
+                    <span class="leaderboard-rank-col">Rank</span>
+                    <span>Avatar</span>
+                    <span class="leaderboard-name-col">Explorer Name</span>
+                    <span class="leaderboard-xp-col">Total XP</span>
+                    <span class="leaderboard-badges-header">Badges</span>
+                </div>
+                <div id="leaderboard-list-container">
+                    <!-- Leaderboard entries generated dynamically in app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ACHIEVEMENTS VIEW -->
+        <section id="achievements-view" class="view-container">
+            <h2 class="section-title" style="text-align: center;">Your Achievement Case</h2>
+            <p class="section-subtitle" style="text-align: center;">Earn badges and certificates by completing subject quizzes and daily milestones.</p>
+            
+            <!-- Badges Shelf -->
+            <h3>Unlocked & Locked Badges</h3>
+            <div class="badges-shelf" id="badges-shelf-container" style="margin-top: 1.5rem;">
+                <!-- Badges dynamically rendered in app.js -->
+            </div>
+
+            <!-- Certificate Generation section -->
+            <div class="certificate-generator-card">
+                <h3>STEM Completion Certificate</h3>
+                <p>Select your certificate type below to preview and print once unlocked!</p>
+
+                <div style="display: flex; justify-content: center; margin-bottom: 1.5rem; gap: 1rem; align-items: center;">
+                    <label for="cert-type-selector" style="font-weight: 800; color: var(--text-main);">Certificate Type:</label>
+                    <select id="cert-type-selector" class="form-control" style="max-width: 250px; padding: 0.5rem 1rem;" onchange="updateCertificatePreview()">
+                        <option value="global">Global STEM Explorer</option>
+                        <option value="science">Science Master</option>
+                        <option value="math">Mathematics Master</option>
+                        <option value="tech">Technology Master</option>
+                        <option value="engineering">Engineering Master</option>
+                    </select>
+                </div>
+
+                <div class="certificate-preview-container" id="cert-preview">
+                    <div class="cert-border-accent"></div>
+                    <h3 id="cert-title-display">STEMQuest Certificate</h3>
+                    <div class="cert-subtitle" id="cert-subtitle-display">Certificate of STEM Achievement</div>
+                    <p class="cert-text">This is proudly awarded to</p>
+                    <div class="cert-student-name" id="cert-student-name">Your Name</div>
+                    <p class="cert-text" id="cert-description-display">for successfully completing multiple learning missions across Science, Mathematics, Technology, and Engineering subjects and proving themselves as a qualified explorer.</p>
+
+                    <div class="cert-footer">
+                        <div class="cert-signature-line">
+                            <span style="font-family: 'Georgia', serif; font-style: italic; font-size: 1.1rem; color: var(--primary);">STEMQuest Team</span><br>
+                            Authorized Instructor
+                        </div>
+                        <div class="cert-seal">🏅</div>
+                        <div class="cert-signature-line">
+                            <span id="cert-date-text" style="font-family: 'Georgia', serif; font-size: 0.95rem; font-weight:700;">2026-06-25</span><br>
+                            Date Awarded
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cert-lock-message" style="margin-top: 1.5rem; font-weight: 700; color: var(--danger);">
+                    🔒 Locked: Complete Level 4 (300+ XP) to activate print & download!
+                </div>
+                <button class="btn btn-primary" id="print-cert-btn" style="margin-top: 1rem; display: none;" onclick="window.print()">
+                    🖨️ Print Certificate
+                </button>
+            </div>
+        </section>
+
+        <!-- 8. PROFILE SETTINGS VIEW -->
+        <section id="profile-view" class="view-container">
+            <div class="auth-container" style="max-width: 600px; text-align: left;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Edit Explorer Profile</h2>
+                
+                <form id="profile-settings-form" onsubmit="handleProfileUpdate(event)">
+                    <div style="display: flex; gap: 2rem; align-items: center; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <div class="dashboard-avatar" id="profile-current-avatar" style="width: 90px; height: 90px; font-size: 3.5rem;">👦</div>
+                        <div>
+                            <h3>Select Your Profile Avatar</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Choose a character representing your avatar in STEMQuest.</p>
+                        </div>
+                    </div>
+
+                    <div class="avatar-gallery" id="profile-avatar-gallery" style="margin-bottom: 2rem;">
+                        <div class="avatar-option" data-avatar="👦">👦</div>
+                        <div class="avatar-option" data-avatar="👧">👧</div>
+                        <div class="avatar-option" data-avatar="🤖">🤖</div>
+                        <div class="avatar-option" data-avatar="🦊">🦊</div>
+                        <div class="avatar-option" data-avatar="🧙‍♂️">🧙‍♂️</div>
+                        <div class="avatar-option" data-avatar="👩‍🚀">👩‍🚀</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-username">Explorer Name</label>
+                        <input type="text" id="profile-username" class="form-control" value="Explorer" required minlength="3">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-class">Change School Class</label>
+                        <select id="profile-class" class="form-control">
+                            <option value="6">Class 6</option>
+                            <option value="7">Class 7</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" onclick="handleLogout()">Log Out Profile</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 9. ABOUT US VIEW -->
+        <section id="about-view" class="view-container">
+            <div class="tracker-card" style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                <h2 style="font-size: 2.2rem; color: var(--primary); margin-bottom: 1.5rem; text-align: center;">Overcoming STEM Fear</h2>
+                <p>
+                    <b>STEMQuest</b> is a custom gamified learning project created specifically to help students in rural areas of Classes 6 to 12. 
+                    STEM subjects (Science, Technology, Engineering, and Mathematics) are often perceived as highly difficult, dry, or out of reach. This builds 
+                    early learning anxiety, which makes students avoid these subjects entirely.
+                </p>
+                <br>
+                <h3>How STEMQuest Works:</h3>
+                <ul style="padding-left: 2rem; margin-top: 1rem;">
+                    <li><b>Active Exploration:</b> We replace traditional dry textbooks with active puzzle missions that feel like computer/mobile games.</li>
+                    <li><b>Small Steps:</b> Quizzes break down major topics into simple concepts. By solving quizzes, students gain immediate feedback, ensuring they are never left confused.</li>
+                    <li><b>Reward Loops:</b> We reward student action with XP (Experience Points) and distinct achievement badges (like the "Math Master" or "Science Star"). This establishes positive reinforcement loops.</li>
+                    <li><b>Equal Ground:</b> A friendly leaderboard encourages healthy competition. Students are ranked according to their efforts and problem-solving actions.</li>
+                </ul>
+                <br>
+                <div class="welcome-banner" style="background: linear-gradient(135deg, var(--secondary), #2ECC71); margin-top: 2rem; padding: 2rem;">
+                    <div style="z-index:2;">
+                        <h4 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Join the Learning Revolution</h4>
+                        <p>Reduce subject anxiety and develop lifelong curiosity with us!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CONTACT VIEW -->
+        <section id="contact-view" class="view-container">
+            <div class="auth-container" style="max-width: 550px; text-align: left;">
+                <h2 style="text-align: center; margin-bottom: 1rem;">Get In Touch</h2>
+                <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem;">Have questions, feature suggestions, or need help? Send us a message below.</p>
+                
+                <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-role">Who are you?</label>
+                        <select id="contact-role" class="form-control">
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="parent">Parent</option>
+                            <option value="school">School Authority</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" class="form-control" rows="4" placeholder="Write your feedback or questions here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-btn">Send Message</button>
+                </form>
+                
+                <div id="contact-success" style="display: none; background: rgba(46, 204, 113, 0.15); color: #196F3D; border: 1px solid var(--secondary); padding: 1rem; border-radius: var(--border-radius-sm); text-align: center; margin-top: 1.5rem; font-weight:700;">
+                    ✓ Thank you! Your message was sent successfully. We will respond shortly.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global App Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span>🚀</span>
+                <span>STEMQuest</span>
+            </div>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-credit">
+            © 2026 STEMQuest Learning Project. Made for Class 6–12 Rural Students to conquer STEM fear.
+        </div>
+    </footer>
+
+    <!-- Core App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
